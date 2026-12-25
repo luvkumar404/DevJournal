@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { isBlog } from "@/utils/getPostPaths";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const t = useTranslations(Astro.currentLocale ?? config.site.lang);
+const blogs = getSortedPosts(
+  await getCollection("posts", post => isBlog(post.id))
+);
+---
+
+<Layout
+  title={`${t.nav.blogs} | ${config.site.title}`}
+  description={t.pages.blogsDesc}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={t.nav.blogs} pageDesc={t.pages.blogsDesc}>
+    <ul>
+      {blogs.map(post => <Card {...post} />)}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

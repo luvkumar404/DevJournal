@@ -9,6 +9,16 @@ DevJoural is a collection of AI and backend engineering guides built with Astro 
 - [Retrieval-augmented generation](src/content/posts/rag.md) builds a small retriever and tests whether a citation supports an answer.
 - [Kafka Architecture](src/content/posts/kafka-architecture.md) traces an export event through brokers, replicas, and consumer groups. The [editable diagram](public/diagrams/kafka-architecture.excalidraw) is included.
 
+## Blogs
+
+The [Blogs index](src/pages/blogs/index.astro) lists articles from [src/content/posts/blogs](src/content/posts/blogs). A file named `blogs/example.md` in the posts collection gets the URL `/blogs/example/`. The same collection powers all posts, tags, archives, RSS and search. Reading time is estimated at 220 words per minute.
+
+- [My AI Agent Deleted Production. Who's Responsible?](src/content/posts/blogs/ai-agent-accountability.md)
+- [How Does WebRTC Connect Two Browsers Without a Middleman?](src/content/posts/blogs/webrtc-browser-to-browser.md)
+- [Your LLM Sounds Smart. But How Do You Prove It?](src/content/posts/blogs/llm-evaluations.md)
+
+To revise a drawing, open its `.excalidraw` file from [public/diagrams](public/diagrams) in Excalidraw. Save the edited scene and export the matching SVG in light mode with embedded fonts. Update the image dimensions and alt text in the article if needed.
+
 ## Run locally
 
 Use Node.js 24 and pnpm 11 to match the [Docker Compose setup](compose.yaml). The minimum Node.js version declared in [package.json](package.json) is 22.23.4.

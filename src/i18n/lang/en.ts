@@ -4,6 +4,7 @@ export default {
   nav: {
     home: "Home",
     posts: "Posts",
+    blogs: "Blogs",
     tags: "Tags",
     about: "About",
     archives: "Archives",
@@ -46,8 +47,9 @@ export default {
     tagsDesc: "Browse AI and backend engineering posts by topic.",
 
     postsTitle: "Posts",
-    postsDesc:
-      "Guides to language models, inference, retrieval, and distributed systems.",
+    postsDesc: "All engineering guides and blog articles.",
+    blogsDesc:
+      "Explore AI agent permissions, WebRTC connections, and LLM evaluations with TypeScript and editable diagrams.",
 
     archivesTitle: "Archives",
     archivesDesc: "Browse posts by publication date.",

@@ -5,6 +5,7 @@ import { toTransitionName } from "@/utils/toTransitionName";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { slugifyStr } from "@/utils/slugify";
 import config from "@/config";
+import ReadingTime from "./ReadingTime.astro";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -34,6 +35,7 @@ const { title, description, tags, ...props } = data;
     class="text-muted-foreground my-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
   >
     <Datetime {...props} />
+    <ReadingTime body={Astro.props.body} />
     {
       tags.map(tag => (
         <a

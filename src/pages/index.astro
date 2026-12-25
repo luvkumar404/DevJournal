@@ -9,6 +9,7 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import { isBlog } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -21,7 +22,12 @@ const t = useTranslations(locale);
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const blogs = sortedPosts.filter(
+  ({ id, data }) => isBlog(id) && !data.featured
+);
+const recentPosts = sortedPosts.filter(
+  ({ id, data }) => !data.featured && !isBlog(id)
+);
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -61,6 +67,24 @@ const homePath = getRelativeLocaleUrl(locale, "");
         class="text-accent hidden w-44 shrink-0 sm:block"
       />
     </section>
+
+    {
+      blogs.length > 0 && (
+        <section id="blogs" class="border-border border-b pt-8 pb-2">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            <LinkButton href={getRelativeLocaleUrl(locale, "blogs")}>
+              {t.nav.blogs}
+              <IconArrowRight class="inline-block rtl:-rotate-180" />
+            </LinkButton>
+          </h2>
+          <ul>
+            {blogs.slice(0, postsConfig.perIndex).map(post => (
+              <Card variant="h3" {...post} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       featuredPosts.length > 0 && (

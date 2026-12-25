@@ -55,6 +55,10 @@
       }
     }
 
+    figcaption:has(a[download]) {
+      @apply opacity-100;
+    }
+
     figcaption {
       @apply opacity-75;
     }
@@ -116,6 +120,11 @@
     pre {
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
+  }
+
+  /* Preserve the ink colors and contrast on Excalidraw exports, including zoom. */
+  html[data-theme="dark"] img[src*="/diagrams/"][src$=".svg"] {
+    filter: invert(1) hue-rotate(180deg) contrast(0.87);
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */

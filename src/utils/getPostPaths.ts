@@ -28,13 +28,15 @@ function getPostSlugPath(id: string, filePath: string | undefined): string {
     : String(slug);
 }
 
-/**
- * Returns the slug-only path for use as a route param in `getStaticPaths`.
- * No base prefix, no locale — Astro handles those at a higher level.
- * e.g. `/examples/my-post`
- */
-export function getPostSlug(id: string, filePath: string | undefined): string {
-  return `/${getPostSlugPath(id, filePath)}`;
+export function isBlog(id: string): boolean {
+  return id.startsWith("blogs/");
+}
+
+// The blogs subfolder shares post rendering, search, archives, tags and RSS.
+export function getPostParams(id: string, filePath: string | undefined) {
+  return isBlog(id)
+    ? { section: "blogs", slug: id.slice("blogs/".length) }
+    : { section: "posts", slug: getPostSlugPath(id, filePath) };
 }
 
 /**
@@ -48,5 +50,6 @@ export function getPostUrl(
   filePath: string | undefined,
   locale: string | undefined = config.site.lang
 ): string {
-  return getRelativeLocaleUrl(locale, `posts/${getPostSlugPath(id, filePath)}`);
+  const { section, slug } = getPostParams(id, filePath);
+  return getRelativeLocaleUrl(locale, `${section}/${slug}`);
 }
