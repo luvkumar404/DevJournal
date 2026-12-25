@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { slugifyStr } from "@/utils/slugify";
+import config from "@/config";
+import Datetime from "./Datetime.astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+} & CollectionEntry<"posts">;
+
+const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const { title, description, tags, ...props } = data;
+---
+
+<li class="my-7">
+  <a
+    href={getPostUrl(id, filePath, Astro.currentLocale)}
+    class:list={[
+      "text-accent inline-block text-xl font-semibold",
+      "decoration-dashed underline-offset-4 hover:underline",
+      "focus-visible:no-underline focus-visible:underline-offset-0",
+    ]}
+  >
+    <Heading transition:name={toTransitionName(id)}>
+      {title}
+    </Heading>
+  </a>
+  <div
+    class="text-muted-foreground my-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
+  >
+    <Datetime {...props} />
+    {
+      tags.map(tag => (
+        <a
+          href={getRelativeLocaleUrl(locale, `tags/${slugifyStr(tag)}/`)}
+          class="hover:text-accent hover:underline"
+        >
+          #{tag}
+        </a>
+      ))
+    }
+  </div>
+  <p class="leading-relaxed">{description}</p>
+</li>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 132" fill="none" stroke="currentColor">
+  <g stroke-opacity=".28">
+    <path d="M10 34 62 10 10 98 62 47 10 34 62 85 10 98 62 122 10 34"/>
+    <path d="M62 10 114 10 62 47 114 47 62 10 114 85 62 47 114 122 62 10"/>
+    <path d="M62 85 114 10 62 122 114 47 62 85 114 85 62 122 114 122 62 85"/>
+    <path d="M114 10 166 66 114 47M114 85 166 66 114 122"/>
+  </g>
+  <path d="M10 98 62 47 114 85 166 66" stroke-width="2.5"/>
+  <g fill="var(--background)" stroke-width="2">
+    <circle cx="10" cy="34" r="5"/>
+    <circle cx="62" cy="10" r="5"/>
+    <circle cx="62" cy="85" r="5"/>
+    <circle cx="62" cy="122" r="5"/>
+    <circle cx="114" cy="10" r="5"/>
+    <circle cx="114" cy="47" r="5"/>
+    <circle cx="114" cy="122" r="5"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="10" cy="98" r="6"/>
+    <circle cx="62" cy="47" r="6"/>
+    <circle cx="114" cy="85" r="6"/>
+    <circle cx="166" cy="66" r="7"/>
+  </g>
+</svg>
